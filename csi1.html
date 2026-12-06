@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Chapter Quiz Race</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SETUP SCREEN -->
+  <div id="setup-screen" class="screen">
+    <header>
+      <h1>Quiz Race Setup</h1>
+      <p class="subtitle">Add participants · each gets a car · correct answers move them forward</p>
+    </header>
+
+    <section class="card">
+      <h2>Event Title</h2>
+      <input id="event-title" type="text" placeholder="e.g. Tech Quiz 2025" value="Student Chapter Quiz Race" />
+    </section>
+
+    <section class="card">
+      <h2>Participants <span id="participant-count">(0)</span></h2>
+      <div class="add-row">
+        <input id="new-name" type="text" placeholder="Participant name" maxlength="24" />
+        <button id="add-btn" class="primary">Add</button>
+      </div>
+      <div class="bulk-row">
+        <textarea id="bulk-names" rows="3" placeholder="Or paste many names (one per line)"></textarea>
+        <button id="bulk-btn" class="secondary">Add All</button>
+      </div>
+      <ul id="participant-list" class="participant-list"></ul>
+      <p class="hint">Tip: You can add ~50 people. Cars are assigned automatically.</p>
+    </section>
+
+    <div class="actions">
+      <button id="start-btn" class="primary large" disabled>Start Race</button>
+    </div>
+  </div>
+
+  <!-- RACE SCREEN -->
+  <div id="race-screen" class="screen hidden">
+    <header class="race-header">
+      <div>
+        <h1 id="display-title">Quiz Race</h1>
+        <p id="question-counter">Question 0</p>
+      </div>
+      <div class="header-actions">
+        <button id="show-question-btn" class="secondary">Show Question</button>
+        <button id="award-btn" class="primary">Award Correct Answers</button>
+        <button id="end-btn" class="danger">End Race</button>
+      </div>
+    </header>
+
+    <!-- Current Question Banner -->
+    <div id="question-banner" class="question-banner hidden">
+      <div class="q-label">Current Question</div>
+      <div id="current-question-text" class="q-text">—</div>
+      <button id="hide-question-btn" class="secondary small">Hide</button>
+    </div>
+
+    <!-- Race Track -->
+    <div class="track-container">
+      <div id="track" class="track"></div>
+    </div>
+
+    <!-- Leaderboard sidebar -->
+    <aside id="leaderboard" class="leaderboard">
+      <h3>Standings</h3>
+      <ol id="standings-list"></ol>
+    </aside>
+  </div>
+
+  <!-- AWARD MODAL -->
+  <div id="award-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Who got it right?</h2>
+      <p class="hint">Select all participants who answered correctly. Their cars will move forward.</p>
+      <div id="award-list" class="award-list"></div>
+      <div class="modal-actions">
+        <button id="cancel-award" class="secondary">Cancel</button>
+        <button id="confirm-award" class="primary">Advance Selected Cars</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION MODAL -->
+  <div id="question-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Enter / Display Question</h2>
+      <textarea id="question-input" rows="4" placeholder="Type the question here..."></textarea>
+      <div class="modal-actions">
+        <button id="cancel-question" class="secondary">Cancel</button>
+        <button id="display-question" class="primary">Display on Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINNER MODAL -->
+  <div id="winner-modal" class="modal hidden">
+    <div class="modal-content winner-content">
+      <h2>🏆 Race Finished!</h2>
+      <div id="winner-display"></div>
+      <button id="restart-btn" class="primary">Back to Setup</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
